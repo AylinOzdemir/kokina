@@ -1,0 +1,122 @@
+
+/* Genel sayfa ayarlari */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Bordo arka plan */
+body {
+    min-height: 100vh;
+    background: radial-gradient( ellipse at center, #4d1425 0%, #290810 50%, #100307 100% );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+/* Yildizlar */
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffe6ad;
+    box-shadow: 0 0 8px #ffd700;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.15;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* Kokina ana alani */
+.container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Kokina cizimi */
+#kokina {
+    width: min(90vw, 480px);
+    max-height: 68vh;
+    overflow: visible;
+    filter: drop-shadow(0 0 15px #ffffff15);
+}
+
+/* Mutlu Yillar yazisi */
+#message {
+    font-size: clamp(32px, 7vw, 64px);
+    font-weight: normal;
+    font-style: italic;
+    color: #f5d58a;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #d4af3766;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 5s;
+}
+
+/* Alt mesaj */
+#subtitle {
+    color: #e8c9b8;
+    font-size: clamp(14px, 3vw, 18px);
+    margin-top: 15px;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 6s;
+}
+
+/* Belirme animasyonu */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cicek parcalarinin olusumu */
+.grow {
+    opacity: 0;
+    animation: growIn 0.8s ease forwards;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+@keyframes growIn {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
