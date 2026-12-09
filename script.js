@@ -28,7 +28,7 @@ function createSVG(tag, attributes, parent) {
 
 // 2. YILDIZLI ARKA PLAN
 
-for (let i = 0; i < 150; i++) {
+for (let i = 0; i < 250; i++) {
     const star = document.createElement("div");
 
     star.className = "star";
@@ -36,7 +36,7 @@ for (let i = 0; i < 150; i++) {
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 4 + "s";
 
-    const size = 1 + Math.random() * 2;
+    const size = 1 + Math.random() * 4;
 
     star.style.width = size + "px";
     star.style.height = size + "px";
@@ -135,14 +135,19 @@ function createLeaf(x, y, angle, size, delay) {
 // 6. KOKINA DALLARI
 
 const branches = [
-    { x: 75, y: 190 },
-    { x: 105, y: 105 },
-    { x: 165, y: 65 },
-    { x: 220, y: 45 },
-    { x: 280, y: 45 },
-    { x: 335, y: 65 },
-    { x: 395, y: 105 },
-    { x: 425, y: 190 }
+    { x: 60, y: 220 },
+    { x: 85, y: 165 },
+    { x: 110, y: 110 },
+    { x: 145, y: 80 },
+    { x: 185, y: 55 },
+    { x: 220, y: 40 },
+    { x: 250, y: 32 },
+    { x: 280, y: 40 },
+    { x: 315, y: 55 },
+    { x: 355, y: 80 },
+    { x: 390, y: 110 },
+    { x: 415, y: 165 },
+    { x: 440, y: 220 }
 ];
 
 branches.forEach((branch, index) => {
@@ -162,9 +167,9 @@ branches.forEach((branch, index) => {
 
     // Her dalin sag ve sol yapraklari
 
-    for (let j = 1; j <= 5; j++) {
+    for (let j = 1; j <= 7; j++) {
 
-        const t = j / 6;
+        const t = j / 8;
 
         const x = baseX + (branch.x - baseX) * t;
         const y = baseY + (branch.y - baseY) * t;
@@ -174,7 +179,7 @@ branches.forEach((branch, index) => {
             baseY - branch.y
         ) * 180 / Math.PI;
 
-        const size = 1 - j * 0.055;
+        const size = 1 - j * 0.045;
         const delay = 0.6 + j * 0.35 + index * 0.08;
 
         createLeaf(x, y, angle - 50, size, delay);
@@ -185,8 +190,24 @@ branches.forEach((branch, index) => {
         branch.x,
         branch.y + 20,
         0,
-        0.65,
+        0.70,
         2.7 + index * 0.06
+    );
+
+    createLeaf(
+        branch.x - 8,
+        branch.y + 28,
+        -20,
+        0.52,
+        2.8 + index * 0.06
+    );
+
+    createLeaf(
+        branch.x + 8,
+        branch.y + 28,
+        20,
+        0.52,
+        2.9 + index * 0.06
     );
 });
 
@@ -194,15 +215,23 @@ branches.forEach((branch, index) => {
 
 function createBerryCluster(x, y, delay) {
 
+    const clusterGroup = createSVG("g", {
+        class: "berry-shine"
+    }, berries);
+
     const positions = [
-        [-14, -10],
-        [0, -20],
-        [15, -8],
-        [-18, 8],
-        [0, 0],
-        [18, 9],
-        [-8, 18],
-        [9, 20]
+        [-18, -14],
+        [-5, -22],
+        [10, -22],
+        [22, -10],
+        [-24, 4],
+        [-10, -2],
+        [6, -2],
+        [22, 6],
+        [-16, 18],
+        [0, 16],
+        [16, 18],
+        [0, 0]
     ];
 
     positions.forEach((position, index) => {
@@ -210,10 +239,10 @@ function createBerryCluster(x, y, delay) {
         const berry = createSVG("circle", {
             cx: x + position[0],
             cy: y + position[1],
-            r: 12 + Math.random() * 3,
+            r: 12 + Math.random() * 4,
             fill: "url(#berryGradient)",
             stroke: "#a31324",
-            "stroke-width": "0.7"
+            "stroke-width": "0.9"
         }, berries);
 
         animate(berry, delay + index * 0.08);
@@ -221,16 +250,24 @@ function createBerryCluster(x, y, delay) {
 }
 
 const clusters = [
-    [115, 150],
-    [185, 105],
-    [250, 90],
-    [320, 115],
-    [385, 165],
-    [150, 245],
+    [95, 185],
+    [125, 140],
+    [165, 105],
+    [205, 82],
+    [250, 72],
+    [295, 82],
+    [335, 105],
+    [375, 140],
+    [405, 185],
+    [130, 255],
+    [180, 225],
     [250, 205],
-    [345, 250],
-    [220, 310],
-    [290, 325]
+    [320, 225],
+    [370, 255],
+    [175, 315],
+    [225, 295],
+    [285, 295],
+    [335, 315]
 ];
 
 clusters.forEach((cluster, index) => {
@@ -243,7 +280,8 @@ clusters.forEach((cluster, index) => {
 
 // 8. ALTIN RENKLI KURDELE
 
-const bow = createSVG("g", {}, ribbon);
+const ribbonWrapper = createSVG("g", { class: "ribbon-shine" }, ribbon);
+const bow = createSVG("g", {}, ribbonWrapper);
 
 // Sol kurdele
 
@@ -251,7 +289,7 @@ createSVG("path", {
     d: "M250 465 C100 365 100 510 250 475 Z",
     fill: "url(#goldGradient)",
     stroke: "#f5d58a",
-    "stroke-width": "2"
+    "stroke-width": "2.4"
 }, bow);
 
 // Sag kurdele
@@ -260,7 +298,7 @@ createSVG("path", {
     d: "M250 465 C400 365 400 510 250 475 Z",
     fill: "url(#goldGradient)",
     stroke: "#f5d58a",
-    "stroke-width": "2"
+    "stroke-width": "2.4"
 }, bow);
 
 // Kurdele uclari
@@ -286,7 +324,7 @@ createSVG("ellipse", {
     ry: 15,
     fill: "url(#goldGradient)",
     stroke: "#ffe5a0",
-    "stroke-width": "2"
+    "stroke-width": "2.4"
 }, bow);
 
 animate(bow, 4.8);
